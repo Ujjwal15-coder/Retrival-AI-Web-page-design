@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Retrival AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1b1b2f);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particles span {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      animation: float 10s infinite;
+      border-radius: 50%;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 1;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 90%;
+      max-width: 550px;
+      padding: 2.5rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 60px rgba(0, 255, 255, 0.2);
+      text-align: center;
+      transition: 0.5s ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transform-style: preserve-3d;
+    }
+
+    .container:hover {
+      transform: perspective(600px) rotateY(2deg) scale(1.01);
+      box-shadow: 0 0 90px rgba(255, 255, 255, 0.3);
+    }
+
+    h1 {
+      font-size: 2rem;
+      background: linear-gradient(to right, #00fff0, #ff00ff, #00ff99);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.8rem;
+      animation: glowText 2s infinite alternate;
+    }
+
+    @keyframes glowText {
+      from {
+        text-shadow: 0 0 10px #00fff0;
+      }
+      to {
+        text-shadow: 0 0 25px #ff00ff;
+      }
+    }
+
+    input[type="text"],
+    button {
+      width: 100%;
+      margin: 0.7rem 0;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"] {
+      background: rgba(255, 255, 255, 0.08);
+      color: #eee;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.12);
+      transform: scale(1.02);
+      box-shadow: 0 0 15px #00fff0;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff00ff, #00fff0);
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+    }
+
+    .footer {
+      margin-top: 1.6rem;
+      font-size: 0.9rem;
+      color: #b0b0b0;
+      animation: fadeIn 3s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      background: linear-gradient(45deg, #ff00ff, #00fff0, #ff9900);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+      animation: glowText 3s infinite alternate;
+    }
+
+    .upload-label {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff00ff, #00fff0);
+      padding: 0.9rem;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #000;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+      margin: 0.7rem 0;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .upload-label:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+    }
+
+    #fileName {
+      color: #b0b0b0;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="particles">
+    <span style="left: 5%; animation-delay: 0s;"></span>
+    <span style="left: 25%; animation-delay: 1s;"></span>
+    <span style="left: 50%; animation-delay: 2s;"></span>
+    <span style="left: 70%; animation-delay: 3s;"></span>
+    <span style="left: 90%; animation-delay: 4s;"></span>
+  </div>
+
+  <div class="container">
+    <div class="logo">🧠 Retrival AI</div>
+    <h1>Smart Querying from Your Documents</h1>
+
+    <!-- Upload Document Custom Button -->
+    <label for="docInput" class="upload-label">📎 Upload Document</label>
+    <input type="file" id="docInput" accept=".pdf,.txt,.docx" style="display: none;" />
+    <p id="fileName">No file selected</p>
+
+    <input type="text" id="queryInput" placeholder="e.g. What's the termination clause?" />
+    <button onclick="askQuery()">🚀 Ask Retrival AI</button>
+
+    <p class="footer">Upload Pdf, Docx and World File For Fetching Data</p>
+  </div>
+  <script>
+    const docInput = document.getElementById('docInput');
+    const fileName = document.getElementById('fileName');
+
+    docInput.addEventListener('change', () => {
+      fileName.textContent = docInput.files.length > 0 ? `📄 ${docInput.files[0].name}` : 'No file selected';
+    });
+
+    function askQuery() {
+      const file = docInput.files[0];
+      const query = document.getElementById('queryInput').value;
+
+      if (!file) {
+        alert('📎 Please upload a document.');
+        return;
+      }
+
+      if (!query.trim()) {
+        alert('❓ Please enter a question.');
+        return;
+      }
+
+      alert(`🤖 You asked: "${query}"\n(LLM engine will respond soon...)`);
+    }
+  </script>
+</body>
+</html>
+
+</body>
+</html>
